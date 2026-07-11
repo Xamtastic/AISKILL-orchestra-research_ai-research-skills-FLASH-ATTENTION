@@ -2,7 +2,21 @@
 
 **Flash Attention - Fast Memory-Efficient Attention** — Optimizes transformer attention with Flash Attention for 2-4x speedup and 10-20x memory reduction. Upgraded from a skill originally authored by @Orchestra-Research on GitHub.
 
-TODO: author a synopsis by hand before packaging -- never auto-extracted from source content. Recommended structure: what it does, when to reach for it, and why to trust this package (see the .aiskill spec's synopsis field). When converting a batch or cherry-picked list, every skill gets this same placeholder -- write each one's real synopsis afterward, same as capabilities/permissions.
+Covers Flash Attention, the IO-aware attention algorithm that delivers 2-4x speedup and
+10-20x memory reduction over naive attention through tiling and recomputation -- both the
+zero-dependency path (PyTorch's native scaled_dot_product_attention, automatic on PyTorch
+2.2+) and the standalone flash-attn library for finer control, plus the checklist for
+retrofitting an existing model to use it and verifying the speedup and accuracy actually
+hold. Bundled references cover Hugging Face Transformers integration and published
+benchmark numbers.
+
+Reach for this whenever transformer attention is a measured bottleneck (memory or latency)
+in training or inference, or when integrating Flash Attention into an existing PyTorch
+model that currently computes attention manually.
+
+Converted from Orchestra-Research's AI-Research-SKILLs collection under an MIT license,
+verified against the Cup and Ring Registry -- its content is unmodified from the original
+author's instructions beyond the mechanical .aiskill packaging conversion.
 
 | | |
 |---|---|
@@ -24,9 +38,8 @@ Optimizes transformer attention with Flash Attention for 2-4x speedup and 10-20x
 
 Before using this skill, ensure the following are available in the AI agent's environment:
 
-- Python 3.8 or later
-- [Add any pip packages, e.g. `pip install pyyaml weasyprint`]
-- [Add any system tools, e.g. `git`, `gh` CLI]
+- PyTorch 2.2+ for the native path, or `pip install flash-attn --no-build-isolation` for the standalone library
+- An NVIDIA GPU
 
 ---
 
